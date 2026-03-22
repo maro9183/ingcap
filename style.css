@@ -1,0 +1,461 @@
+/* Variables CSS para fácil edición de colores */
+:root {
+    --primary-bg: #1a1a2e; /* Fondo oscuro principal */
+    --secondary-bg: #0f3460; /* Fondo secundario más claro */
+    --accent-color: #e94560; /* Rojo/rosa vibrante para acentos */
+    --text-color-light: #e0e0e0; /* Texto claro */
+    --text-color-medium: #a0a0a0; /* Texto gris medio */
+    --text-color-dark: #333; /* Texto oscuro para contrastes */
+    --border-color: #0c2d48; /* Borde sutil */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-color-light);
+    background-color: var(--primary-bg);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Header */
+.header {
+    background-color: var(--primary-bg);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color-light);
+}
+
+.logo .highlight {
+    color: var(--accent-color);
+}
+
+.nav a {
+    color: var(--text-color-light);
+    margin-left: 25px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--text-color-light);
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #c03952; /* Un tono más oscuro del acento */
+    transform: translateY(-2px);
+}
+
+.btn i {
+    margin-left: 8px;
+}
+
+/* Títulos de Sección */
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-color-light);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.section-description {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    color: var(--text-color-medium);
+    font-size: 1.1rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(15, 52, 96, 0.8)), url('https://source.unsplash.com/random/1600x900/?engineering,futuristic') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 20px; /* Padding para evitar que el texto toque los bordes */
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at center, rgba(var(--primary-bg-rgb), 0) 0%, var(--primary-bg) 100%);
+    opacity: 0.7; /* Suave gradiente para centrar la atención */
+}
+
+
+.hero-section .container {
+    z-index: 1; /* Asegura que el contenido esté sobre el gradiente */
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 3.8rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: var(--text-color-light);
+}
+
+.hero-title .highlight {
+    color: var(--accent-color);
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    margin-bottom: 40px;
+    color: var(--text-color-medium);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Secciones Generales */
+section {
+    padding: 80px 0;
+    overflow: hidden; /* Para contener floats si los hubiera, o elementos fuera de flujo */
+}
+
+/* About Section */
+.about-section {
+    background-color: var(--secondary-bg);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.about-item {
+    background-color: var(--primary-bg);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.about-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.about-item .icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.about-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--text-color-light);
+}
+
+.about-item p {
+    color: var(--text-color-medium);
+}
+
+/* Process Section */
+.process-section {
+    background-color: var(--primary-bg);
+}
+
+.process-steps {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    flex-wrap: wrap; /* Permite que los pasos se envuelvan en pantallas pequeñas */
+}
+
+.step {
+    flex: 1;
+    max-width: 300px;
+    text-align: center;
+    background-color: var(--secondary-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -25px; /* Ajusta la posición de la flecha */
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-left: 20px solid var(--accent-color);
+    display: block; /* Asegura que la flecha sea visible */
+    z-index: 1;
+}
+
+/* Esconder las flechas en móvil para evitar superposiciones */
+@media (max-width: 768px) {
+    .step:not(:last-child)::after {
+        display: none;
+    }
+}
+
+
+.step-icon {
+    width: 80px;
+    height: 80px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px auto;
+    font-size: 2.5rem;
+    color: var(--text-color-light);
+    box-shadow: 0 0 0 8px rgba(var(--accent-color-rgb), 0.3); /* Anillo suave alrededor del ícono */
+}
+
+.step h3 {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+    color: var(--text-color-light);
+}
+
+.step p {
+    color: var(--text-color-medium);
+}
+
+/* Contact Section / Form */
+.contact-section {
+    background-color: var(--secondary-bg);
+}
+
+.contact-form {
+    max-width: 700px;
+    margin: 50px auto 0 auto;
+    background-color: var(--primary-bg);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-color-light);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: #2a2a4a; /* Un tono más claro que primary-bg para el input */
+    color: var(--text-color-light);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(var(--accent-color-rgb), 0.3);
+}
+
+.contact-form .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary-bg);
+    color: var(--text-color-medium);
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer .social-links {
+    margin-top: 15px;
+}
+
+.footer .social-links a {
+    color: var(--text-color-medium);
+    font-size: 1.5rem;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.footer .social-links a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .nav a {
+        margin-left: 15px;
+    }
+    .process-steps {
+        flex-direction: column;
+        align-items: center;
+    }
+    .step {
+        max-width: 80%; /* Ocupa más ancho en móvil */
+        margin-bottom: 40px;
+    }
+    .step:not(:last-child)::after {
+        display: none; /* Ocultar flechas en columnas */
+    }
+}
+
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+    }
+    .nav {
+        margin-top: 15px;
+    }
+    .nav a {
+        display: block;
+        margin: 10px 0;
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .process-steps {
+        gap: 20px;
+    }
+    .step {
+        width: 100%;
+        max-width: 400px;
+    }
+    .contact-form {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .logo {
+        font-size: 1.5rem;
+    }
+    .btn {
+        padding: 10px 20px;
+    }
+}
+
+/* Variables para RGB para el box-shadow */
+:root {
+    --primary-bg-rgb: 26, 26, 46;
+    --accent-color-rgb: 233, 69, 96;
+}
+```
